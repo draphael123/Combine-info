@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PDF Merger - Combine Screenshots & Files</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>📄 PDF Merger</h1>
+            <p class="subtitle">Combine screenshots, images, and PDFs into one master PDF</p>
+        </header>
+
+        <div class="upload-area" id="uploadArea">
+            <div class="upload-content">
+                <svg class="upload-icon" width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                    <polyline points="17 8 12 3 7 8"></polyline>
+                    <line x1="12" y1="3" x2="12" y2="15"></line>
+                </svg>
+                <h2>Drag and drop files here</h2>
+                <p>or click to browse</p>
+                <p class="file-types">Supports: PNG, JPG, JPEG, GIF, BMP, TIFF, WEBP, PDF</p>
+                <input type="file" id="fileInput" multiple accept=".png,.jpg,.jpeg,.gif,.bmp,.tiff,.webp,.pdf">
+            </div>
+        </div>
+
+        <div class="file-list" id="fileList"></div>
+
+        <div class="actions">
+            <button id="mergeBtn" class="btn btn-primary" disabled>Merge Files</button>
+            <button id="clearBtn" class="btn btn-secondary" disabled>Clear All</button>
+        </div>
+
+        <div class="progress-container" id="progressContainer" style="display: none;">
+            <div class="progress-bar">
+                <div class="progress-fill" id="progressFill"></div>
+            </div>
+            <p class="progress-text" id="progressText">Processing files...</p>
+        </div>
+
+        <div class="result-container" id="resultContainer" style="display: none;">
+            <div class="success-message">
+                <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <polyline points="20 6 9 17 4 12"></polyline>
+                </svg>
+                <h2>PDF Created Successfully!</h2>
+                <button id="downloadBtn" class="btn btn-success">Download PDF</button>
+            </div>
+        </div>
+
+        <div class="error-message" id="errorMessage" style="display: none;"></div>
+    </div>
+
+    <footer>
+        <p>Free online tool • No data stored on our servers</p>
+    </footer>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
+
